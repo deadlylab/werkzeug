@@ -55,6 +55,11 @@ def test_safe_join(path, expect):
     assert safe_join("a", path) == expect
 
 
+@pytest.mark.parametrize("path", ["\0", "bad\0name", "dir/bad\0name"])
+def test_safe_join_nul(path: str) -> None:
+    assert safe_join("a", path) is None
+
+
 def test_safe_join_os_sep():
     import werkzeug.security as sec
 

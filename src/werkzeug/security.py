@@ -195,7 +195,8 @@ def safe_join(directory: str, *untrusted: str) -> str | None:
         part = posixpath.normpath(part)
 
         if (
-            os.path.isabs(part)
+            "\0" in part
+            or os.path.isabs(part)
             # ntpath.isabs doesn't catch this
             or part.startswith("/")
             or part == ".."
